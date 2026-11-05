@@ -3364,6 +3364,8 @@ table.data-table {
 }
 
 .tv-poli-card__regpas {
+  position: relative;
+  top: -5px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -3375,20 +3377,12 @@ table.data-table {
   border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.tv-poli-card__regpas-label {
-  flex-shrink: 0; 
-  white-space: nowrap; 
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  opacity: 0.7;
-}
-
 .tv-poli-card__regpas-value {
   min-width: 0; 
   overflow: hidden; 
   text-overflow: ellipsis; 
   white-space: nowrap; 
-  font-size: 1.25rem;
+  font-size: 1rem;
   letter-spacing: 0.04em;
 }
 

@@ -73,7 +73,6 @@ function DoctorCard({ doctor, isCalling }) {
       <div className="tv-poli-card__queue">
 
         <div className="tv-poli-card__regpas">
-          <span className="tv-poli-card__regpas-label">PASIEN :</span>
           <strong className="tv-poli-card__regpas-value">
             {isZero ? '—' : (singkatNama(doctor.NamaPasien) || '—')}
           </strong>

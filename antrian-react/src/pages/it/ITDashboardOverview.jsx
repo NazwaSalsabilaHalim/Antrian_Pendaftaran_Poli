@@ -16,23 +16,6 @@ export default function ITDashboardOverview() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
-  // =========================
-  // Load Dashboard Data
-  // =========================
-  useEffect(() => {
-    api.getRingkasanIT()
-      .then((res) => {
-        setData(res)
-        setError('')
-      })
-      .catch((e) => {
-        setError(e.message)
-      })
-      .finally(() => {
-        setLoading(false)
-      })
-  }, [])
-
   const [doctors, setDoctors] = useState([])
   const [poliLoading, setPoliLoading] = useState(true)
   const [poliError, setPoliError] = useState('')

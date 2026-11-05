@@ -26,7 +26,9 @@ const JUMLAH_JAM = 14
 // ================= HELPER =================
 
 function todayStr() {
-  return new Date().toISOString().slice(0, 10)
+  const d = new Date()
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
 // "2026-10-13 14:30:00" -> Date
@@ -193,9 +195,9 @@ export default function Dashboard() {
   const rataRataTunggu =
     waktuTunggu.length > 0
       ? Math.round(
-          waktuTunggu.reduce((total, menit) => total + menit, 0) /
-            waktuTunggu.length
-        )
+        waktuTunggu.reduce((total, menit) => total + menit, 0) /
+        waktuTunggu.length
+      )
       : 0
 
   const waktuTungguTerlama =
@@ -204,10 +206,10 @@ export default function Dashboard() {
   const loketTeraktif =
     loketData.length > 0
       ? [...loketData].sort(
-          (a, b) =>
-            Number(b.total_dilayani || 0) -
-            Number(a.total_dilayani || 0)
-        )[0]
+        (a, b) =>
+          Number(b.total_dilayani || 0) -
+          Number(a.total_dilayani || 0)
+      )[0]
       : null
 
   // Jumlah pemanggilan per jam
