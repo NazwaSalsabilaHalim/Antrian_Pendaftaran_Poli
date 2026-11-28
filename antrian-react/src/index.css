@@ -5486,9 +5486,9 @@ video {
     font-size: clamp(26px, 1.7vw, 34px);
   }
 
-  .card {
+  /* .card {
     padding: clamp(22px, 1.5vw, 32px);
-  }
+  } */
 
   .stat-card {
     padding: clamp(22px, 1.6vw, 34px);

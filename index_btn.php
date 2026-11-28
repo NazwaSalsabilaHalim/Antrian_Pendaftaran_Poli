@@ -1,5 +1,6 @@
 <?php
 // Started by Dewo, 31/10/2011
+date_default_timezone_set('Asia/Jakarta');
 
 include "db.mysql.php";
 include "connectdb.php";

@@ -10,6 +10,7 @@
  *
  * PENTING: samakan 4 nilai di bawah dengan yang ada di connectdb.php project lama.
  */
+date_default_timezone_set('Asia/Jakarta');
 
 $DB_HOST = "127.0.0.1";
 $DB_USER = "root";
