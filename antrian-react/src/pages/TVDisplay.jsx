@@ -48,7 +48,7 @@ function CounterCard({ counterNama, serving }) {
       </div>
 
       <div className="tv-counter-card__meta">
-        {hasNomor ? (serving.tombol_nama || 'ANTRIAN') : 'MENUNGGU PANGGILAN'}
+        {hasNomor ? 'ANTRIAN PASIEN' : 'MENUNGGU PANGGILAN'}
       </div>
     </div>
   )

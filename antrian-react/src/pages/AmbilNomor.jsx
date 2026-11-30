@@ -63,6 +63,13 @@ export default function AmbilNomor() {
     }
   }
 
+  function namaTampil(nama) {
+    const n = (nama || '').toLowerCase()
+    if (n.includes('asuransi') || n.includes('perusahaan')) return 'POLIKLINIK RAWAT JALAN'
+    if (n.includes('umum')) return 'PUSAT INFORMASI'
+    return nama
+  }
+
   function getIcon(t, index) {
     const nama = (t?.Nama || '').toLowerCase()
     if (nama.includes('asuransi')) {
@@ -103,9 +110,9 @@ export default function AmbilNomor() {
             Ambil Nomor Antrian
           </h1>
 
-          <p>
+          {/* <p>
             Silakan pilih jenis pendaftaran sesuai kebutuhan Anda.
-          </p>
+          </p> */}
         </div>
 
       </section>
@@ -126,7 +133,7 @@ export default function AmbilNomor() {
 
             <div className="ambil-ticket__left">
               <span className="ambil-ticket__category">
-                {tiket.tombol_nama}
+                {namaTampil(tiket.tombol_nama)}
               </span>
 
               <span>Nomor Antrian Anda</span>
@@ -167,99 +174,99 @@ export default function AmbilNomor() {
 
       {/* CHOOSE REGISTRATION */}
       {!tiket && (
-      <section className="ambil-selection">
+        <section className="ambil-selection">
 
-        <div className="ambil-selection__heading">
-          <div>
-            <h2>Pilih Jenis Pendaftaran</h2>
-            <p>
-              Ketuk salah satu pilihan di bawah untuk mendapatkan nomor antrian.
-            </p>
-          </div>
-
-          <div className="ambil-selection__indicator">
-            <span />
-            Pilih salah satu
-          </div>
-        </div>
-
-        <div className="ambil-options">
-
-          {tombolList.map((t, index) => {
-            const isLoading = loadingId === t.TombolID
-
-            return (
-              <button
-                key={t.TombolID}
-                type="button"
-                className={`ambil-option ambil-option--${index % 4}`}
-                disabled={loadingId !== null}
-                onClick={() => handleAmbil(t)}
-              >
-
-                {/* ICON */}
-                <div className="ambil-option__icon">
-                  {getIcon(t, index)}
-                </div>
-
-                {/* NUMBER */}
-                <span className="ambil-option__number">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-
-                {/* CONTENT */}
-                <div className="ambil-option__content">
-
-                  <span className="ambil-option__label">
-                    JENIS PENDAFTARAN
-                  </span>
-
-                  <h3>
-                    {t.Nama}
-                  </h3>
-
-                  <p>
-                    {t.Nama?.toLowerCase().includes('asuransi')
-                      ? 'Untuk pasien dengan asuransi atau rekanan perusahaan.'
-                      : t.Nama?.toLowerCase().includes('perusahaan')
-                        ? 'Untuk pasien penjaminan perusahaan rekanan.'
-                        : t.Nama?.toLowerCase().includes('saraf') || t.Nama?.toLowerCase().includes('dalam')
-                          ? 'Poli spesialis saraf dan penyakit dalam.'
-                          : 'Untuk pasien umum atau pembayaran pribadi.'}
-                  </p>
-
-                </div>
-
-                {/* ACTION */}
-                <div className="ambil-option__action">
-
-                  <span>
-                    {isLoading
-                      ? 'Memproses...'
-                      : 'Ambil Nomor'}
-                  </span>
-
-                  {!isLoading && (
-                    <ArrowRight size={19} />
-                  )}
-
-                </div>
-
-              </button>
-            )
-          })}
-
-          {tombolList.length === 0 && !error && (
-            <div className="ambil-loading">
-              <div className="ambil-loading__spinner" />
-              <strong>Memuat jenis pendaftaran...</strong>
-              <span>Mohon tunggu sebentar</span>
+          <div className="ambil-selection__heading">
+            <div>
+              <h2>Pilih Pendaftaran</h2>
+              <p>
+                Ketuk salah satu pilihan di bawah untuk mendapatkan nomor antrian.
+              </p>
             </div>
-          )}
 
-        </div>
+            <div className="ambil-selection__indicator">
+              <span />
+              Pilih salah satu
+            </div>
+          </div>
 
-      </section>
+          <div className="ambil-options">
+
+            {tombolList.map((t, index) => {
+              const isLoading = loadingId === t.TombolID
+
+              return (
+                <button
+                  key={t.TombolID}
+                  type="button"
+                  className={`ambil-option ambil-option--${index % 4}`}
+                  disabled={loadingId !== null}
+                  onClick={() => handleAmbil(t)}
+                >
+
+                  {/* ICON */}
+                  <div className="ambil-option__icon">
+                    {getIcon(t, index)}
+                  </div>
+
+                  {/* NUMBER */}
+                  <span className="ambil-option__number">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+
+                  {/* CONTENT */}
+                  <div className="ambil-option__content">
+
+                    {/* <span className="ambil-option__label">
+                    JENIS PENDAFTARAN
+                  </span> */}
+
+                    <h3>
+                      {namaTampil(t.Nama)}
+                    </h3>
+
+                    <p>
+                      {t.Nama?.toLowerCase().includes('asuransi')
+                        ? 'Untuk pendaftaran dan pemeriksaan di poliklinik rawat jalan.'
+                        : t.Nama?.toLowerCase().includes('perusahaan')
+                          ? 'Untuk pendaftaran dan pemeriksaan di poliklinik rawat jalan.'
+                          : t.Nama?.toLowerCase().includes('saraf') || t.Nama?.toLowerCase().includes('dalam')
+                            ? 'Poli spesialis saraf dan penyakit dalam.'
+                            : 'Untuk pendaftaran, pertanyaan, dan informasi layanan rumah sakit.'}
+                    </p>
+
+                  </div>
+
+                  {/* ACTION */}
+                  <div className="ambil-option__action">
+
+                    <span>
+                      {isLoading
+                        ? 'Memproses...'
+                        : 'Ambil Nomor'}
+                    </span>
+
+                    {!isLoading && (
+                      <ArrowRight size={19} />
+                    )}
+
+                  </div>
+
+                </button>
+              )
+            })}
+
+            {tombolList.length === 0 && !error && (
+              <div className="ambil-loading">
+                <div className="ambil-loading__spinner" />
+                <strong>Memuat jenis pendaftaran...</strong>
+                <span>Mohon tunggu sebentar</span>
+              </div>
+            )}
+
+          </div>
+
+        </section>
       )}
       {/* INFO */}
       <section className="ambil-info">
